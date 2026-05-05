@@ -63,6 +63,8 @@ if "contacts" not in st.session_state:
     st.session_state.contacts = []       # simulated HubSpot contacts
 if "active_tab" not in st.session_state:
     st.session_state.active_tab = "Scanner"
+if "celebrate" not in st.session_state:
+    st.session_state.celebrate = False
 
 # ── Load attendee CSV ─────────────────────────────────────────────────────────
 @st.cache_data
@@ -124,6 +126,9 @@ tab_scanner, tab_contacts = st.tabs(["🪪  Scanner", f"👥  Contacts ({len(st.
 # TAB 1 — SCANNER
 # ════════════════════════════════════════════════════════════════════════════
 with tab_scanner:
+    if st.session_state.celebrate:
+        st.balloons()
+        st.session_state.celebrate = False
     st.markdown("## 🪪 Card Scanner")
     st.caption("Select a demo card or type in card details manually.")
 
@@ -219,8 +224,7 @@ with tab_scanner:
 
             if st.button("✅  Add to HubSpot", use_container_width=True, type="primary"):
                 st.session_state.contacts.append(contact)
-                st.success(f"Added **{contact['name']}** to contacts.")
-                st.balloons()
+                st.session_state.celebrate = True
                 st.rerun()
 
 # ════════════════════════════════════════════════════════════════════════════
