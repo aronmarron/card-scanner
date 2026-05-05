@@ -220,6 +220,7 @@ with tab_scanner:
             if st.button("✅  Add to HubSpot", use_container_width=True, type="primary"):
                 st.session_state.contacts.append(contact)
                 st.success(f"Added **{contact['name']}** to contacts.")
+                st.balloons()
                 st.rerun()
 
 # ════════════════════════════════════════════════════════════════════════════
